@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { EVENTS, byName, currentEvent } from './events.js';
 import {
   ActionRowBuilder,
   ActivityType,
@@ -29,29 +30,6 @@ const STREAM_URL = process.env.STREAM_URL || 'https://www.twitch.tv/hypixel';
 const PANEL_TIMEOUT_MINUTES = Math.max(1, Number.parseInt(process.env.PANEL_TIMEOUT_MINUTES ?? '15', 10) || 15);
 const PANEL_TIMEOUT_MS = PANEL_TIMEOUT_MINUTES * 60_000;
 const DISCORD_EPOCH = 1420070400000n;
-
-const EVENTS = Object.freeze([
-  ['Quick Maths', '🧮', 'minor', 15],
-  ['Dragon Egg', '🐲', 'minor', 90],
-  ['2x Rewards', '2️⃣', 'minor', 240],
-  ['Care Package', '📦', 'minor', 30],
-  ['KOTL', '🪜', 'minor', 180],
-  ['KOTH', '👑', 'minor', 240],
-  ['Auction', '💵', 'minor', 30],
-  ['Giant Cake', '🍰', 'minor', 120],
-  ['All bounty', '🪙', 'minor', 15],
-  ['Squads', '🏳️', 'major', 480],
-  ['Beast', '🐻', 'major', 480],
-  ['Pizza', '🍕', 'major', 480],
-  ['Rage Pit', '🥔', 'major', 420],
-  ['Spire', '🏯', 'major', 480],
-  ['Robbery', '💸', 'major', 420],
-  ['Blockhead', '🧱', 'major', 480],
-  ['Raffle', '🎟️', 'major', 480],
-  ['Team Deathmatch', '🆚', 'major', 480],
-].map(([name, emoji, type, durationSeconds]) => ({ name, emoji, type, durationSeconds })));
-
-const byName = new Map(EVENTS.map((event) => [event.name, event]));
 
 const command = new SlashCommandBuilder()
   .setName('pit')
@@ -271,16 +249,6 @@ function upcomingEmbed(events) {
     .setDescription(body || 'No upcoming events were returned by the schedule source.')
     .setFooter({ text: 'Source: brookeafk.com event data' })
     .setTimestamp();
-}
-
-function currentEvent(schedule, now = Date.now()) {
-  for (let index = schedule.length - 1; index >= 0; index--) {
-    const event = schedule[index];
-    if (event.timestamp > now) continue;
-    const duration = (byName.get(event.event)?.durationSeconds ?? 0) * 1000;
-    return duration && now < event.timestamp + duration ? event : null;
-  }
-  return null;
 }
 
 function updatePresence(schedule) {

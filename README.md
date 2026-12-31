@@ -157,9 +157,9 @@ Run `/pit setup` for a fresh server panel or `/pit dm` for a fresh personal DM p
 - A Discord application with a bot user
 
 ```bash
-git clone https://github.com/Riyoway/pit-event-bot.git
-cd pit-event-bot
-npm install
+git clone https://github.com/Riyoway/PitBell.git
+cd PitBell
+npm ci
 ```
 
 Create `.env` from the example:
@@ -204,10 +204,11 @@ The `/pit` command is registered globally with both **Guild** and **Bot DM** com
 npm start
 ```
 
-Syntax check:
+Run syntax checks and offline tests.
 
 ```bash
 npm run check
+npm test
 ```
 
 ## Errors
