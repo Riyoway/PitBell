@@ -327,7 +327,7 @@ async function fetchSchedule(force = false) {
 
   try {
     const response = await fetch(`${SOURCE_URL}?t=${now}`, {
-      headers: { 'User-Agent': 'pit-event-notifier/1.6', 'Cache-Control': 'no-cache' },
+      headers: { 'User-Agent': 'pitbell/1.6', 'Cache-Control': 'no-cache' },
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`Schedule source returned HTTP ${response.status}`);

@@ -41,7 +41,7 @@ async function warmDiscordConnection() {
   try {
     const response = await fetch('https://discord.com/api/v10/gateway', {
       signal: AbortSignal.timeout(2500),
-      headers: { 'User-Agent': 'pit-event-notifier/network-warmup' },
+      headers: { 'User-Agent': 'pitbell/network-warmup' },
     });
     await response.arrayBuffer();
     if (!lastHealthy) console.log('Discord REST connection recovered');
