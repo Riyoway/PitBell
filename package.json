@@ -1,8 +1,8 @@
 {
-  "name": "pit-event-notifier",
+  "name": "pitbell",
   "version": "1.0.0",
   "private": true,
-  "description": "Discord bot that notifies users about selected Hypixel Pit events from brookeafk.com data.",
+  "description": "A Discord bot that sends reminders for selected Hypixel Pit events in server channels and DMs.",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
